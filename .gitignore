@@ -1,0 +1,18 @@
+# Working scratch: unused/misnamed photo experiments, not part of the published site
+assets/photos/
+options_pub_tmp/
+.impeccable/
+
+# Unused image files from earlier drafts (some were misnamed and are misleading)
+assets/img/portrait-shirly.jpg
+assets/img/staff-shirly.jpg
+assets/img/spaces-available.jpg
+assets/img/table-bowls.jpg
+assets/img/table-sensory.jpg
+assets/img/tray-cereal.jpg
+assets/img/tray-soup-mix.jpg
+
+# Unused font weights (only the latin subsets are referenced)
+assets/fonts/*-latin-ext.woff2
+assets/fonts/kalam-700-latin.woff2
+assets/spaces-available.jpg

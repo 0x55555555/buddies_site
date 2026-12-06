@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banwell Buddies — Option B: Paper Cut &amp; Crayon</title>
+<style>
+@font-face{font-family:"Shantell";src:url("../assets/fonts/shantell-sans-latin.woff2") format("woff2");font-weight:300 800;font-display:block}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Fragment";src:url("../assets/fonts/fragment-mono-400-latin.woff2") format("woff2");font-weight:400;font-display:block}
+
+:root{
+  --sky:#bfe0ef;
+  --sky-deep:#8fc6dd;
+  --cream:#fdf6e8;
+  --cream-2:#f6ecd7;
+  --ink:#25322e;
+  --ink-soft:#5a6a63;
+  --coral:#c8452c;
+  --sun:#f2b73c;
+  --grass:#33613c;
+  --purple:#7c62a8;
+  --pink:#e07a9a;
+  --blue:#3d7fb8;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:18px;line-height:1.55}
+::selection{background:var(--sun);color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1300px;margin:0 auto;padding:0 44px}
+.hand{font-family:"Shantell",system-ui,sans-serif}
+.mono{font-family:"Fragment",monospace;font-size:12px;letter-spacing:.06em}
+
+/* washi tape */
+.taped{position:relative}
+.tape{position:absolute;width:96px;height:27px;background:rgba(242,183,60,.62);top:-14px;left:36px;transform:rotate(-3.5deg);box-shadow:0 1px 2px rgba(37,50,46,.12)}
+.tape.r{left:auto;right:34px;transform:rotate(4deg);background:rgba(224,122,154,.5)}
+
+/* header */
+.topbar{background:var(--ink);color:var(--cream)}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:44px;font-size:13px}
+.topbar .sp{flex:1}
+.topbar a{text-decoration:none;color:var(--cream)}
+.topbar a:hover{color:var(--sun)}
+.topbar .tel{font-family:"Fragment",monospace;font-size:13.5px}
+
+header.mast{background:var(--sky);position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+header.mast::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--cream);-webkit-mask-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 26 C 60 14, 110 34, 170 24 S 300 10, 370 22 S 500 34, 580 22 S 720 8, 800 20 S 940 34, 1020 22 S 1130 12, 1200 24 L1200 40 L0 40 Z' fill='%23000'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 26 C 60 14, 110 34, 170 24 S 300 10, 370 22 S 500 34, 580 22 S 720 8, 800 20 S 940 34, 1020 22 S 1130 12, 1200 24 L1200 40 L0 40 Z' fill='%23000'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;mask-size:100% 100%}
+header.mast .cloud-svg{position:absolute;pointer-events:none}
+header.mast .cs1{width:172px;top:26px;right:20%}
+header.mast .cs2{width:120px;top:20px;left:27%}
+header.mast .wrap{display:grid;grid-template-columns:228px 1fr 232px;align-items:center;gap:34px;padding-top:30px;padding-bottom:70px;position:relative;z-index:2}
+.logo img{width:100%;display:block;filter:drop-shadow(0 3px 0 rgba(37,50,46,.10))}
+.mast-mid .mh{font-family:"Shantell";font-weight:700;font-size:clamp(26px,2.4vw,33px);line-height:1.32;letter-spacing:-.02em;margin:0 0 7px;text-wrap:balance;max-width:20ch}
+.mast-mid .tag{margin:0;font-size:15px;color:#1f3d38;max-width:40ch}
+.mast-cta{text-align:right;position:relative;z-index:3}
+.badge{
+  display:inline-block;background:var(--coral);color:#fff;font-family:"Shantell";font-weight:700;
+  font-size:15px;padding:11px 17px;transform:rotate(2.5deg);text-decoration:none;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s;
+}
+.badge:hover{transform:rotate(0deg) translateY(-2px)}
+.mast-cta .mono{display:block;margin-top:12px;color:#3a5a52}
+
+/* nav */
+nav.mainnav{background:var(--cream);border-bottom:2px solid var(--ink)}
+nav.mainnav .wrap{display:flex;align-items:center;height:60px;gap:0;padding-right:0}
+nav.mainnav a{font-family:"Shantell";font-weight:600;font-size:15px;text-decoration:none;padding:0 18px;position:relative;height:60px;display:flex;align-items:center}
+nav.mainnav a::after{content:"";position:absolute;left:16px;right:16px;bottom:13px;height:3px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+nav.mainnav .cta a::after{display:none}
+nav.mainnav a:hover::after,nav.mainnav a.on::after{transform:scaleX(1)}
+nav.mainnav .cta{margin-left:auto;align-self:stretch;display:flex}
+nav.mainnav .cta a{background:var(--ink);color:var(--cream);padding:0 30px;height:60px;margin-bottom:-2px;border-left:2px solid var(--ink)}
+nav.mainnav .cta a:hover{background:var(--coral)}
+
+/* hero */
+.hero{padding:58px 0 20px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 30px;align-items:center}
+.hero-copy{grid-column:1/7}
+.hero .kicker{font-family:"Fragment",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.hero .kicker::before{content:"";width:34px;height:2px;background:var(--coral)}
+h2.big{font-family:"Shantell";font-weight:700;font-size:clamp(40px,4.1vw,60px);line-height:1.02;letter-spacing:-.025em;margin:0 0 26px;text-wrap:balance}
+h2.big .swash{position:relative;display:inline-block;color:var(--coral)}
+h2.big .swash svg{position:absolute;left:-2%;bottom:-12px;width:104%;height:18px;overflow:visible}
+.hero-lede{font-size:20px;line-height:1.5;color:#3f4f49;max-width:46ch;margin:0 0 30px}
+.hero-lede strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:"Shantell";font-weight:600;font-size:16px;text-decoration:none;padding:15px 24px;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn-solid{background:var(--sun);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-solid:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--cream-2)}
+.hero-foot{margin-top:26px;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-soft);max-width:44ch}
+.hero-foot svg{flex:none;margin-top:3px}
+
+.hero-art{grid-column:7/13;position:relative;transform:rotate(1.1deg);margin-top:-4px}
+.hero-art .frame{background:#fff;padding:13px 13px 44px;box-shadow:0 14px 34px -14px rgba(37,50,46,.45);position:relative}
+.hero-art .frame img{width:100%;display:block;aspect-ratio:4/3.1;object-fit:cover}
+.hero-art .cap{position:absolute;left:20px;right:20px;bottom:12px;font-family:"Shantell";font-size:15px;color:#4b5a54;display:flex;justify-content:space-between;gap:14px}
+.hero-art .cap span{color:var(--ink-soft);font-size:13px}
+.hero-art .pin{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.22);z-index:3}
+.doodle{position:absolute;font-family:"Shantell";font-size:17px;color:var(--blue);transform:rotate(-6deg)}
+.d1{right:-14px;top:44%;}
+.d1 svg{display:block;margin-top:2px}
+
+/* facts strip */
+.facts{background:var(--cream-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:36px}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts .f{padding:22px 24px;border-right:2px dashed rgba(37,50,46,.25);display:flex;gap:13px;align-items:flex-start}
+.facts .f:first-child{padding-left:0}
+.facts .f:last-child{border-right:0}
+.facts .ico{flex:none;width:34px;height:34px}
+.facts .k{font-family:"Fragment",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.facts .v{font-family:"Shantell";font-size:16.5px;font-weight:600;line-height:1.25}
+
+/* section */
+section{padding:78px 0}
+.sechead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 26px;align-items:end;margin-bottom:36px}
+.sechead h3{grid-column:1/8;font-family:"Shantell";font-weight:700;font-size:clamp(30px,3.3vw,44px);line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sechead p{grid-column:9/13;margin:0;font-size:15px;color:var(--ink-soft)}
+
+/* ofsted row */
+.ofsted{background:var(--grass);color:#fff;position:relative;padding:64px 0}
+.ofsted .wrap{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.ofsted h3{font-family:"Shantell";font-size:28px;line-height:1.1;margin:0 0 12px}
+.ofsted .lead p{font-size:14.5px;color:#eaf3ea;margin:0 0 20px}
+.ofsted .pill{display:inline-flex;gap:8px;align-items:center;border:2px solid rgba(255,255,255,.55);padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:#fff}
+.ofsted .pill:hover{background:#fff;color:var(--grass);border-color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+.quote{background:rgba(255,255,255,.10);padding:24px 26px;border-left:5px solid var(--sun)}
+.quote p{font-family:"Shantell";font-size:19.5px;line-height:1.36;margin:0 0 12px}
+.quote cite{font-style:normal;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#f0f7f0}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:330px 300px;gap:18px}
+.gal figure{margin:0;position:relative;background:#fff;padding:10px 10px 42px;box-shadow:0 10px 26px -12px rgba(37,50,46,.4);display:flex}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.02)}
+.gal .g1{grid-column:1/7;grid-row:1/3}
+.gal .g2{grid-column:7/10;grid-row:1/2}
+.gal .g3{grid-column:10/13;grid-row:1/2}
+.gal .g4{grid-column:7/10;grid-row:2/3}
+.gal .g5{grid-column:10/13;grid-row:2/3}
+.gal figcaption{position:absolute;left:18px;right:18px;bottom:12px;margin:0;font-size:13px;font-family:"Shantell";color:#3c4a45;line-height:1.35}
+
+/* sessions */
+.sessions{background:var(--cream-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sess-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+.sess-card{background:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.row{display:grid;grid-template-columns:1.35fr 1fr auto;gap:16px;padding:17px 24px;border-bottom:2px dotted rgba(37,50,46,.22);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .n{font-family:"Shantell";font-weight:600;font-size:17px}
+.row .t{font-family:"Fragment",monospace;font-size:13.5px;color:var(--ink-soft)}
+.row .p{font-family:"Shantell";font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
+.row .p small{display:block;font-family:"Archivo";font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+.sess-head{display:grid;grid-template-columns:1.35fr 1fr auto;gap:16px;padding:14px 24px;background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sess-head span:last-child{text-align:right}
+.sess-side .note{background:var(--sun);border:2px solid var(--ink);padding:24px 24px 26px;transform:rotate(-1.4deg);box-shadow:5px 5px 0 var(--ink)}
+.sess-side .note h4{font-family:"Shantell";font-size:22px;margin:0 0 8px;line-height:1.12}
+.sess-side .note p{font-size:14.5px;margin:0 0 16px;line-height:1.5}
+.sess-side .note .btn{background:#fff;box-shadow:3px 3px 0 var(--ink);font-size:14.5px;padding:12px 18px}
+.sess-side .under{margin-top:22px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+
+/* two ways */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.way{border:2px solid var(--ink);padding:34px 32px 30px;background:#fff;position:relative;box-shadow:6px 6px 0 var(--ink)}
+.way.b{background:#cfe8f3;box-shadow:6px 6px 0 var(--ink)}
+.way h4{font-family:"Shantell";font-size:26px;margin:0 0 8px;line-height:1.1}
+.way > p{font-size:15px;color:#2f3d38;margin:0 0 20px;max-width:38ch}
+.way ul{list-style:none;margin:0;padding:0}
+.way li{border-top:1.5px dotted rgba(37,50,46,.3);padding:10px 0}
+.way li a{text-decoration:none;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.way li a:hover{color:var(--coral)}
+.way li a span{font-family:"Fragment",monospace;font-size:11.5px;font-weight:400;color:var(--ink-soft)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.person{text-align:center}
+.person .ph{background:#fff;padding:9px 9px 9px;border:2px solid var(--ink);transform:rotate(-1.2deg)}
+.person:nth-child(2) .ph{transform:rotate(1.4deg)}
+.person:nth-child(3) .ph{transform:rotate(-.6deg)}
+.person:nth-child(4) .ph{transform:rotate(1.8deg)}
+.person:nth-child(5) .ph{transform:rotate(-1.6deg)}
+.person img{width:100%;aspect-ratio:1/1.12;object-fit:cover;display:block;object-position:50% 20%}
+.person .who{font-family:"Shantell";font-size:16px;margin:14px 0 2px;font-weight:700}
+.person p{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.35}
+.person p em{font-style:normal;color:var(--coral);font-weight:700}
+
+/* give */
+.give{background:#e98aa5;color:#2b1a20;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.give .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center;padding-top:56px;padding-bottom:56px}
+.give h3{font-family:"Shantell";font-size:34px;line-height:1.05;margin:0 0 12px}
+.give p{font-size:16px;color:#3a1e28;margin:0;max-width:56ch}
+.give-act{display:flex;flex-direction:column;gap:12px}
+.give-act .btn{justify-content:center;background:#fff;color:#2b1a20;box-shadow:4px 4px 0 var(--ink)}
+.give-act .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--cream);padding:70px 0}
+.contact .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:52px}
+.contact h3{font-family:"Shantell";font-size:clamp(34px,3.7vw,52px);line-height:1.02;margin:0 0 14px}
+.contact p{font-size:16px;color:#b9c7c1;margin:0 0 26px;max-width:40ch}
+.contact .btn-solid{background:var(--sun);color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.contact .btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.contact .btn-line:hover{background:rgba(255,255,255,.1)}
+.contact .info{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px}
+.contact .info div{border-top:2px solid rgba(255,255,255,.2);padding-top:12px}
+.contact .info dt{font-family:"Fragment",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ba096;margin-bottom:5px}
+.contact .info dd{margin:0;font-size:14.5px;line-height:1.45;color:#e4ece8}
+
+/* footer */
+footer.site{background:#1c2823;color:#aebcb5;padding:46px 0 26px;font-size:13.5px}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px}
+footer.site h5{font-family:"Fragment",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f9189;margin:0 0 13px}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer.site a{text-decoration:none;color:#bcc9c2}
+footer.site a:hover{color:var(--sun)}
+footer.site .brand img{width:118px;margin-bottom:14px}
+footer.site .brand p{max-width:30ch;line-height:1.5;margin:0 0 10px;color:#95a59d}
+footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:11.5px;color:#7f9189}
+
+/* ─── responsive ─────────────────────────────── */
+@media (max-width:1180px){
+  .wrap{padding:0 30px}
+  nav.mainnav a{padding:0 12px;font-size:14px}
+}
+@media (max-width:1020px){
+  .topbar .wrap{gap:14px;font-size:12px}
+  .topbar .wrap>span:first-child{display:none}
+  header.mast .wrap{grid-template-columns:180px 1fr;gap:24px;padding-bottom:56px}
+  .mast-cta{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .mast-cta .mono{margin-top:0}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-copy,.hero-art{grid-column:1/-1}
+  .hero-art{max-width:620px;margin:0 auto;transform:rotate(.6deg)}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts .f{padding:18px 20px}
+  .facts .f:nth-child(2){border-right:0}
+  .facts .f:nth-child(-n+2){border-bottom:2px dashed rgba(37,50,46,.25)}
+  .ofsted .wrap{grid-template-columns:1fr;gap:30px}
+  .sechead{grid-template-columns:1fr;gap:10px}
+  .sechead h3,.sechead p{grid-column:1/-1}
+  .sechead p{max-width:56ch}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:16px}
+  .gal .g1,.gal .g2,.gal .g3,.gal .g4,.gal .g5{grid-column:auto;grid-row:auto}
+  .gal figure{padding:8px 8px 38px}
+  .gal .g1{grid-column:1/-1}
+  .gal img{aspect-ratio:4/3!important;height:auto!important}
+  .gal .g1 img{aspect-ratio:3/2.2!important}
+  .sess-grid{grid-template-columns:1fr;gap:34px}
+  .sess-side{max-width:520px}
+  .ways{grid-template-columns:1fr}
+  .team{grid-template-columns:repeat(3,1fr)}
+  .give .wrap{grid-template-columns:1fr;gap:30px;padding-top:44px;padding-bottom:44px}
+  .give-act{max-width:340px}
+  .contact .wrap{grid-template-columns:1fr;gap:34px}
+  footer.site .cols{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media (max-width:660px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .topbar{display:none}
+  header.mast .wrap{grid-template-columns:1fr;gap:16px;padding-top:16px;padding-bottom:46px}
+  .logo{width:168px}
+  .mast-mid .mh{font-size:25px;max-width:24ch}
+  .mast-mid .tag{font-size:14px}
+  header.mast .cloud-svg{display:none}
+  nav.mainnav .wrap{height:auto;flex-wrap:wrap;padding:8px 0}
+  nav.mainnav a{padding:10px 12px;height:auto;font-size:14px}
+  nav.mainnav a::after{bottom:4px;left:12px;right:12px}
+  nav.mainnav .cta{width:100%;margin:8px 0 0}
+  nav.mainnav .cta a{width:100%;justify-content:center;height:50px;margin:0}
+  h2.big{font-size:42px;line-height:1;letter-spacing:-.025em}
+  h2.big .swash svg{bottom:-9px;height:16px}
+  .hero-lede{font-size:17.5px}
+  .hero-actions{gap:9px}
+  .btn{padding:14px 18px;font-size:15px;flex:1 1 auto;justify-content:center}
+  .hero-art .frame{padding:9px 9px 38px}
+  .hero-art .cap{font-size:12.5px;left:14px;right:14px;bottom:9px}
+  section{padding:50px 0}
+  .sechead h3{font-size:28px}
+  .ofsted{padding:48px 0}
+  .quotes{grid-template-columns:1fr;gap:16px}
+  .quote{padding:18px 20px}
+  .quote p{font-size:17.5px}
+  .gal{grid-template-columns:1fr;gap:22px}
+  .gal .g1 img,.gal img{aspect-ratio:4/3!important}
+  .facts .wrap{grid-template-columns:1fr}
+  .facts .f{border-right:0;padding:14px 0;border-bottom:2px dashed rgba(37,50,46,.25)}
+  .facts .f:last-child{border-bottom:0}
+  .row{grid-template-columns:1fr auto;padding:14px 18px;gap:8px}
+  .row .t{grid-column:1;font-size:12px}
+  .row .p{grid-column:2;grid-row:1/3;align-self:center;font-size:18px}
+  .sess-head{grid-template-columns:1fr auto;padding:12px 18px}
+  .sess-head span:nth-child(2){display:none}
+  .sess-side .note{transform:none}
+  .way{padding:26px 22px}
+  .team{grid-template-columns:repeat(2,1fr);gap:14px}
+  .person .who{font-size:15px}
+  .give h3{font-size:26px}
+  .contact h3{font-size:34px}
+  .contact .info{grid-template-columns:1fr;gap:18px}
+  footer.site{padding:36px 0 20px}
+  footer.site .cols{grid-template-columns:1fr;gap:22px}
+  footer.site .base{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Term-time, Mon–Fri</span>
+    <span class="sp"></span>
+    <span>West Street, Banwell BS29 6DB</span>
+    <a href="tel:01934822233" class="tel">01934 822 233</a>
+    <a href="mailto:info@banwellbuddies.com">info@banwellbuddies.com</a>
+  </div>
+</div>
+
+<header class="mast">
+  <svg class="cloud-svg cs1" viewBox="0 0 180 60" aria-hidden="true"><path d="M20 48c-11 0-18-8-18-16 0-9 8-16 17-16 3-9 12-15 22-15 12 0 21 7 24 17 2-1 5-2 8-2 11 0 19 8 19 18H20z" fill="#fff" opacity=".82"/></svg>
+  <svg class="cloud-svg cs2" viewBox="0 0 180 60" aria-hidden="true"><path d="M20 48c-11 0-18-8-18-16 0-9 8-16 17-16 3-9 12-15 22-15 12 0 21 7 24 17 2-1 5-2 8-2 11 0 19 8 19 18H20z" fill="#fff" opacity=".62"/></svg>
+  <div class="wrap">
+    <a href="#" class="logo"><img src="../assets/logo.png" alt="Banwell Buddies pre-school"></a>
+    <div class="mast-mid">
+      <p class="mh">A village community pre-school, with a wonderful outside space.</p>
+      <p class="tag">For children aged 2–4 years, on the grounds of Banwell Primary School in Banwell, North Somerset.</p>
+    </div>
+    <div class="mast-cta">
+      <a href="#" class="badge">Spaces available →</a>
+      <span class="mono">CALL US: 01934 822 233</span>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="#" class="on">Home</a>
+    <a href="#">About</a>
+    <a href="#">Why us</a>
+    <a href="#">Sessions</a>
+    <a href="#">The team</a>
+    <a href="#">For parents</a>
+    <a href="#">Committee</a>
+    <a href="#">Support us</a>
+    <span class="cta"><a href="#">Book a visit</a></span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker">Banwell, North Somerset · Ages 2–4</p>
+      <h2 class="big">Morning, lunchtime<br>and afternoon —<br>
+        <span class="swash">Monday to Friday.
+          <svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 13c58-9 118-11 172-7 38 3 76 8 118 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14 18c62-6 124-8 176-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>
+        </span>
+      </h2>
+      <p class="hero-lede">A community, committee-led pre-school in the village of Banwell. You can choose <strong>how many sessions your child attends each day</strong>, and we have spaces available now.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-solid">Arrange a visit</a>
+        <a href="tel:01934822233" class="btn btn-line">Call 01934 822 233</a>
+      </div>
+      <p class="hero-foot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg>
+        A place cannot be guaranteed more than 3 months before your child's start date.
+      </p>
+    </div>
+    <div class="hero-art">
+      <div class="frame">
+        <span class="pin"></span>
+        <img src="../assets/img/woodwork-log.jpg" alt="A child hammering nails into a log in the garden">
+        <div class="cap"><span>Woodwork in the garden</span><span>Real tools, real nails</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="f">
+      <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="#25322e" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="13" r="7"/><path d="M8 34c0-7 5.4-11 12-11s12 4 12 11"/></svg>
+      <div><div class="k">Ages</div><div class="v">2 to 4 years</div></div>
+    </div>
+    <div class="f">
+      <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="#25322e" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg>
+      <div><div class="k">Sessions</div><div class="v">Mon–Fri, 8.45–3.30</div></div>
+    </div>
+    <div class="f">
+      <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="#25322e" stroke-width="2.4" stroke-linecap="round"><path d="M6 20L20 7l14 13"/><path d="M10 19v13h20V19"/></svg>
+      <div><div class="k">Funding</div><div class="v">2-yr, 3–4-yr &amp; 30 hrs</div></div>
+    </div>
+    <div class="f">
+      <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="#25322e" stroke-width="2.4" stroke-linecap="round"><path d="M20 34s11-6.5 11-15a11 11 0 1 0-22 0c0 8.5 11 15 11 15z"/><circle cx="20" cy="19" r="4"/></svg>
+      <div><div class="k">Where</div><div class="v">Behind Banwell Primary</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="ofsted">
+  <div class="wrap">
+    <div class="lead">
+      <h3>From our Ofsted report</h3>
+      <p>Quoted from our inspection report of December 2019.</p>
+      <a href="#" class="pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        Read the report
+      </a>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <p>“Children are happy and confident. They settle quickly into a well-organised environment.”</p>
+        <cite>Ofsted · December 2019</cite>
+      </div>
+      <div class="quote">
+        <p>“Parents speak highly of the pre-school… strong relationships between children and staff.”</p>
+        <cite>Ofsted · December 2019</cite>
+      </div>
+      <div class="quote">
+        <p>“Partnership working is strong. There is an excellent relationship with the local primary school.”</p>
+        <cite>Ofsted · December 2019</cite>
+      </div>
+      <div class="quote">
+        <p>“A well-resourced outdoor area… supports them to develop their physical skills.”</p>
+        <cite>Ofsted · December 2019</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h3>A few things we've been up to recently</h3>
+      <p>Photographs taken during our sessions.</p>
+    </div>
+    <div class="gal">
+      <figure class="g1 polaroid">
+        <img src="../assets/img/paints-minibeasts.jpg" alt="Children painting insect models on newspaper">
+        <figcaption>Painting minibeasts on newspaper</figcaption>
+      </figure>
+      <figure class="g2 polaroid">
+        <img src="../assets/img/tray-rice-scoops.jpg" alt="A rice sensory tray with scoops, bowls and apples">
+        <figcaption>A rice tray with scoops and apples</figcaption>
+      </figure>
+      <figure class="g3 polaroid">
+        <img src="../assets/img/woodwork-nails.jpg" alt="Nails hammered into a birch log">
+        <figcaption>Hammering nails into a log</figcaption>
+      </figure>
+      <figure class="g4">
+        <img src="../assets/img/paintings-numbers.jpg" alt="Painted number cards">
+        <figcaption>Painted numbers drying on the table</figcaption>
+      </figure>
+      <figure class="g5">
+        <img src="../assets/img/whiteboard-words.jpg" alt="Whiteboard showing cat, hat, mat, dog, jog, log">
+        <figcaption>Words and drawings on the whiteboard</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sessions">
+  <div class="wrap">
+    <div class="sechead">
+      <h3>Sessions and prices</h3>
+      <p>You can choose how many of these sessions your child attends per day.</p>
+    </div>
+    <div class="sess-grid">
+      <div class="sess-card">
+        <div class="sess-head"><span>Session</span><span>Hours</span><span>Price</span></div>
+        <div class="row"><span class="n">Morning</span><span class="t">8.45–11.45</span><span class="p">£15.12<small>Age 3+</small></span></div>
+        <div class="row"><span class="n">Lunch club</span><span class="t">11.45–12.30</span><span class="p">£3.78</span></div>
+        <div class="row"><span class="n">Afternoon</span><span class="t">12.30–3.30</span><span class="p">£15.12<small>Age 3+</small></span></div>
+        <div class="row"><span class="n">Full day</span><span class="t">8.45–3.30</span><span class="p">£34.02<small>With lunch</small></span></div>
+        <div class="row"><span class="n">Two-year-olds</span><span class="t">Any session</span><span class="p">£16.92<small>Per session</small></span></div>
+      </div>
+      <div class="sess-side">
+        <div class="note">
+          <h4>Funding and 30 hours</h4>
+          <p>We accept 2 year, 3–4 year old funding, and a limited number of 30 hours funding codes. Please get in touch if you would like to discuss this further.</p>
+          <a href="#" class="btn">Get in touch</a>
+        </div>
+        <p class="under">Lunchtime is optional. You can choose how many sessions your child attends each day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sechead">
+      <h3>Thinking about joining, or already with us?</h3>
+      <p>Two starting points, depending on whether your child already attends.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h4>Thinking about joining us</h4>
+        <p>What we offer, what it costs, and how to arrange a visit.</p>
+        <ul>
+          <li><a href="#">Why families stay with us <span>→</span></a></li>
+          <li><a href="#">A day in the life <span>→</span></a></li>
+          <li><a href="#">Fees, funding &amp; 30 hours <span>→</span></a></li>
+          <li><a href="#">Meet the staff <span>→</span></a></li>
+          <li><a href="#">Ofsted &amp; quality <span>→</span></a></li>
+          <li><a href="#">Book a visit <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="way b">
+        <h4>Already with us</h4>
+        <p>Newsletters, policies, routines and the forms you may need.</p>
+        <ul>
+          <li><a href="#">October newsletter <span>PDF</span></a></li>
+          <li><a href="#">Term dates &amp; calendar <span>→</span></a></li>
+          <li><a href="#">Policies &amp; procedures <span>48</span></a></li>
+          <li><a href="#">Snack menu <span>→</span></a></li>
+          <li><a href="#">Extra sessions <span>→</span></a></li>
+          <li><a href="#">Facebook group <span>→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead">
+      <h3>Meet the team</h3>
+      <p>Our staff team is experienced, well established and loyal. Kirsty is currently on maternity leave.</p>
+    </div>
+    <div class="team">
+      <figure class="person">
+        <div class="ph"><img src="../assets/img/portrait-kirsty.jpg" alt="Kirsty Webber"></div>
+        <h4 class="who">Kirsty</h4><p>Lead Early Years Educator<br><em>On maternity leave</em></p>
+      </figure>
+      <figure class="person">
+        <div class="ph"><img src="../assets/img/portrait-vikki.jpg" alt="Vikki Fitzpatrick"></div>
+        <h4 class="who">Vikki</h4><p>Business Co-ordinator</p>
+      </figure>
+      <figure class="person">
+        <div class="ph"><img src="../assets/img/portrait-charlotte.jpg" alt="Charlotte Wilkinson"></div>
+        <h4 class="who">Charlotte</h4><p>Early Years Educator</p>
+      </figure>
+      <figure class="person">
+        <div class="ph"><img src="../assets/img/person-shirly-v2.jpg" alt="Shirly Harding"></div>
+        <h4 class="who">Shirly</h4><p>Hygiene Operative</p>
+      </figure>
+      <figure class="person">
+        <div class="ph"><img src="../assets/img/team-group.jpg" alt="The team in the garden"></div>
+        <h4 class="who">Our team</h4><p>Photographed in the garden</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="give">
+  <div class="wrap">
+    <div>
+      <h3>As a registered charity, we rely on fundraising</h3>
+      <p>Every penny raised goes back into the setting. We are always very grateful for donations of unwanted items that can be used for crafts, play or exploration, and we are members of Easyfundraising.</p>
+    </div>
+    <div class="give-act">
+      <a href="#" class="btn">Easyfundraising →</a>
+      <a href="#" class="btn">Donate</a>
+      <a href="#" class="btn">Volunteer with us</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div>
+      <h3>Please get in touch</h3>
+      <p>If you would like to visit us to have a look around and meet our team, please do get in touch. We currently have spaces available, so please call to discuss.</p>
+      <div class="hero-actions">
+        <a href="tel:01934822233" class="btn btn-solid">01934 822 233</a>
+        <a href="#" class="btn btn-line">Send a message</a>
+      </div>
+    </div>
+    <div class="info">
+      <div><dt>Address</dt><dd>Rear of Banwell Primary School<br>West Street, Banwell<br>BS29 6DB</dd></div>
+      <div><dt>Hours</dt><dd>Mon–Fri 8.45–4.30<br>Term time only</dd></div>
+      <div><dt>Email</dt><dd>info@banwellbuddies.com</dd></div>
+      <div><dt>Facebook</dt><dd>Daily photos &amp; notices</dd></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <img src="../assets/logo.png" alt="Banwell Buddies">
+        <p>A village community pre-school for children aged 2–4 years.</p>
+      </div>
+      <div><h5>New families</h5><ul><li><a href="#">Why choose us</a></li><li><a href="#">Sessions &amp; fees</a></li><li><a href="#">Meet the staff</a></li><li><a href="#">Ofsted</a></li><li><a href="#">Register</a></li></ul></div>
+      <div><h5>Parents</h5><ul><li><a href="#">Newsletters</a></li><li><a href="#">Policies</a></li><li><a href="#">Calendar</a></li><li><a href="#">Snack menu</a></li><li><a href="#">Committee</a></li></ul></div>
+      <div><h5>More</h5><ul><li><a href="#">About us</a></li><li><a href="#">Fundraising</a></li><li><a href="#">Vacancies</a></li><li><a href="#">Contact</a></li><li><a href="#">Facebook</a></li></ul></div>
+    </div>
+    <div class="base"><span>© Banwell Buddies Pre-School · Registered charity</span><span>A village community pre-school for children aged 2–4 years</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

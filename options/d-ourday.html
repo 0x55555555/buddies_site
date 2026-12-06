@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banwell Buddies — Option D: Our Day</title>
+<style>
+@font-face{font-family:"Bricolage";src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:block}
+@font-face{font-family:"Gabarito";src:url("../assets/fonts/gabarito-latin.woff2") format("woff2");font-weight:400 900;font-display:block}
+@font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Fragment";src:url("../assets/fonts/fragment-mono-400-latin.woff2") format("woff2");font-weight:400;font-display:block}
+
+:root{
+  --ink:#1a1f2e;
+  --ink-2:#2b3348;
+  --bone:#fbf8f1;
+  --bone-2:#f2ece0;
+  --butter:#ffd166;
+  --tangerine:#ff8c42;
+  --rose:#f2708a;
+  --teal:#2a9d8f;
+  --sky:#8ecae6;
+  --plum:#5b4b8a;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:18px;line-height:1.56}
+::selection{background:var(--tangerine);color:#fff}
+a{color:inherit}
+.wrap{max-width:1340px;margin:0 auto;padding:0 44px}
+.mono{font-family:"Fragment",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+
+/* chrome */
+.chrome{background:var(--ink);color:#e8e4da}
+.chrome .wrap{display:flex;align-items:center;gap:22px;height:46px;font-size:12.5px}
+.chrome .sp{flex:1}
+.chrome a{text-decoration:none;color:#e8e4da}
+.chrome a:hover{color:var(--butter)}
+.chrome .tel{font-family:"Fragment",monospace;font-size:13.5px}
+.chrome .open{display:inline-flex;align-items:center;gap:7px}
+.chrome .open i{width:6px;height:6px;border-radius:50%;background:#6fce9b;display:block}
+
+.hd{background:var(--bone)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:20px;padding-bottom:18px}
+.hd .brandline{display:flex;align-items:center;gap:26px}
+.hd img{width:168px;display:block}
+.hd .div{width:1px;height:52px;background:rgba(26,31,46,.16)}
+.hd .sub{font-family:"Fragment",monospace;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#6b6656;margin-bottom:5px}
+.hd .tag{font-size:14px;color:#4a4a44;margin:0;max-width:34ch;line-height:1.45}
+.hd .cta{display:flex;align-items:center;gap:18px;flex:none}
+.hd .num{font-family:"Fragment",monospace;font-size:15px;text-decoration:none;letter-spacing:.01em}
+.hd .num:hover{color:var(--tangerine)}
+
+nav.main{background:var(--bone-2);border-top:1px solid rgba(26,31,46,.12);border-bottom:1px solid rgba(26,31,46,.12)}
+nav.main .wrap{display:flex;height:52px;align-items:stretch}
+nav.main a{display:flex;align-items:center;padding:0 18px;font-size:13.5px;font-weight:600;text-decoration:none;color:#3d4234;position:relative}
+nav.main a:first-child{padding-left:0}
+nav.main a:hover{color:var(--ink)}
+nav.main a.on{color:var(--ink)}
+nav.main a.on::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;background:var(--tangerine);border-radius:2px 2px 0 0}
+
+/* ── HERO: the day as the page's spine ────────────── */
+.hero{padding:46px 0 0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:start}
+.hero h1{font-family:"Bricolage";font-weight:800;font-size:clamp(50px,5.6vw,82px);line-height:.93;letter-spacing:-.04em;margin:0 0 22px;text-wrap:balance}
+.hero h1 .u{position:relative;display:inline-block;z-index:1}
+.hero h1 .u::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.34em;background:var(--butter);z-index:-1;transform:rotate(-.6deg)}
+.hero h1 .u2::after{background:var(--sky);transform:rotate(.5deg)}
+.hero .dek{font-size:19px;line-height:1.52;color:#4c4d44;max-width:44ch;margin:0 0 30px}
+.hero .dek b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:16px 24px;text-decoration:none;font-size:14.5px;font-weight:700;border-radius:999px;transition:transform .16s,background .16s,color .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--bone);box-shadow:0 6px 0 -2px rgba(26,31,46,.18)}
+.btn-dark:hover{background:#8a3d0e;box-shadow:0 8px 0 -2px rgba(26,31,46,.2)}
+.btn-soft{background:var(--bone-2);color:var(--ink)}
+.btn-soft:hover{background:#e8e0cf}
+.hero .smallnote{margin-top:22px;font-size:13.5px;color:#6c6a5e;display:flex;gap:9px;max-width:42ch}
+.hero .smallnote svg{flex:none;margin-top:3px}
+
+/* day rail card */
+.daycard{background:var(--ink);color:#ece7db;border-radius:20px;padding:26px 26px 22px;position:relative;box-shadow:0 26px 60px -30px rgba(26,31,46,.5)}
+.daycard .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.daycard .top .t{font-family:"Bricolage";font-size:21px;font-weight:700;letter-spacing:-.02em}
+.daycard .top .s{font-family:"Fragment",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9c9a8c}
+.daycard .item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.13)}
+.daycard .item:last-of-type{border-bottom:1px solid rgba(255,255,255,.13)}
+.daycard .item .hr{font-family:"Fragment",monospace;font-size:12px;color:#a6a496;letter-spacing:.01em}
+.daycard .item .lab{font-size:14.5px;font-weight:600}
+.daycard .item .lab small{display:block;font-weight:400;font-size:12px;color:#9a988a;margin-top:1px}
+.daycard .item .dot{width:10px;height:10px;border-radius:50%}
+.daycard .d1{background:var(--butter)}
+.daycard .d2{background:var(--sky)}
+.daycard .d3{background:var(--tangerine)}
+.daycard .d4{background:var(--rose)}
+.daycard .foot{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#a6a496}
+.daycard .foot a{color:var(--butter);text-decoration:none;font-weight:600}
+
+.heropix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.heropix img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.heropix img:first-child{grid-column:1/-1;aspect-ratio:16/7}
+
+/* ── marquee band ─────────────────────────────── */
+.band{background:var(--tangerine);color:#20180f;padding:16px 0;margin-top:44px;overflow:hidden}
+.band .track{display:flex;gap:38px;align-items:center;white-space:nowrap;font-family:"Bricolage";font-weight:700;font-size:17px;letter-spacing:-.01em}
+.band .track span{display:inline-flex;align-items:center;gap:38px}
+.band .track i{width:7px;height:7px;border-radius:50%;background:#20180f;display:block;flex:none}
+
+section{padding:82px 0}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);gap:0 26px;align-items:end;margin-bottom:38px}
+.sh h2{grid-column:1/8;font-family:"Bricolage";font-weight:800;font-size:clamp(33px,3.5vw,48px);line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.sh p{grid-column:9/13;margin:0;font-size:14.5px;color:#66665a;line-height:1.55}
+
+/* ── big day narrative: alternating colour blocks ── */
+.beats{display:grid;gap:14px}
+.beat{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;align-items:stretch}
+.beat .at{font-family:"Fragment",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px;opacity:.72}
+.beat .body{padding:30px 34px 32px}
+.beat .body h3{font-family:"Bricolage";font-size:26px;font-weight:700;letter-spacing:-.025em;margin:0 0 8px;line-height:1.1}
+.beat .body p{margin:0;font-size:15px;line-height:1.55;max-width:44ch}
+.beat .pic{position:relative;min-height:190px}
+.beat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b1{background:var(--butter)}
+.b1 .body p{color:#3a2f10}
+.b2{background:#a5d5e8}
+.b2 .body p{color:#12303c}
+.b3{background:#f58ba4;color:#33121a}
+.b3 .body p{color:#33121a}
+.b4{background:var(--bone-2)}
+.b4 .body p{color:#3b3b33}
+
+/* ── ofsted cards ─────────────────────────────── */
+.quotes{background:var(--ink);color:#efeade;padding:74px 0}
+.quotes .sh h2{color:#fff}
+.quotes .sh p{color:#a9a597}
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qc{background:rgba(255,255,255,.07);border-radius:16px;padding:26px 28px;border:1px solid rgba(255,255,255,.1)}
+.qc p{font-family:"Bricolage";font-weight:600;font-size:20px;line-height:1.34;letter-spacing:-.015em;margin:0 0 14px;text-wrap:pretty}
+.qc .src{font-family:"Fragment",monospace;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#b3b0a0}
+.qc .mark{color:var(--butter);font-family:"Bricolage";font-size:26px;line-height:1;display:block;margin-bottom:10px}
+
+/* ── gallery strip ────────────────────────────── */
+.stripgal{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.stripgal figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:#ddd6c8}
+.stripgal img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.stripgal figure:hover img{transform:scale(1.05)}
+.stripgal .w{grid-column:span 2}
+.stripgal figure:nth-child(5){grid-column:span 2}
+.stripgal .w img{aspect-ratio:3/2}
+.stripgal figure:nth-child(5) img{aspect-ratio:3/2}
+.stripgal figcaption{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;color:#fff;font-size:11.5px;background:linear-gradient(transparent,rgba(12,16,26,.8))}
+
+/* ── prices ───────────────────────────────────── */
+.prices{background:var(--bone-2)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{background:#fff;border-radius:18px;padding:26px 24px 24px;border:1px solid rgba(26,31,46,.1);display:flex;flex-direction:column;min-height:214px}
+.pcard .nm{font-family:"Bricolage";font-weight:700;font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
+.pcard .hr{font-family:"Fragment",monospace;font-size:12px;color:#77776a;margin-bottom:auto}
+.pcard .amt{font-family:"Bricolage";font-weight:800;font-size:38px;letter-spacing:-.045em;line-height:1;margin-top:20px}
+.pcard .amt small{font-family:"Archivo";font-weight:600;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#6d6d62;display:block;margin-top:5px}
+.pcard.hi{background:var(--ink);color:#f4efe3;border-color:var(--ink)}
+.pcard.hi .hr,.pcard.hi .amt small{color:#a5a294}
+.pnote{margin-top:22px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#5e5e52}
+.pnote a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--tangerine)}
+
+/* ── doors ────────────────────────────────────── */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.door{border-radius:20px;padding:34px 32px 30px;border:1.5px solid var(--ink);position:relative;overflow:hidden}
+.door.a{background:var(--butter)}
+.door.b{background:#fff}
+.door h3{font-family:"Bricolage";font-weight:800;font-size:26px;letter-spacing:-.03em;margin:0 0 8px;line-height:1.06}
+.door>p{font-size:14.5px;margin:0 0 22px;max-width:36ch;color:#4d4a3a}
+.door ul{list-style:none;margin:0;padding:0}
+.door li{border-top:1px solid rgba(26,31,46,.18);padding:11px 0}
+.door a{text-decoration:none;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.door a:hover{color:var(--plum)}
+.door a span{font-family:"Fragment",monospace;font-size:11px;font-weight:400;color:#5b584a}
+
+/* ── team ─────────────────────────────────────── */
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pl{margin:0}
+.pl .im{border-radius:14px;overflow:hidden;background:#ddd6c8;aspect-ratio:4/5}
+.pl img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pl .who{font-family:"Bricolage";font-weight:700;font-size:15.5px;letter-spacing:-.015em;margin:11px 0 2px}
+.pl p{font-size:12px;color:#66665a;margin:0;line-height:1.4}
+.pl p em{font-style:normal;color:#b8354f;font-weight:700}
+
+/* ── giving ───────────────────────────────────── */
+.give{background:var(--plum);color:#f6f1ff;padding:66px 0}
+.give .wrap{display:grid;grid-template-columns:1fr 350px;gap:54px;align-items:center}
+.give h2{font-family:"Bricolage";font-weight:800;font-size:33px;letter-spacing:-.03em;line-height:1.05;margin:0 0 12px}
+.give p{font-size:15.5px;color:#dcd3f0;margin:0;max-width:56ch}
+.give .act{display:flex;flex-direction:column;gap:10px}
+.give .btn{justify-content:center}
+.give .btn-w{background:#fff;color:var(--plum)}
+.give .btn-w:hover{background:var(--butter);color:var(--ink)}
+.give .btn-g{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+
+/* ── contact ──────────────────────────────────── */
+.contact{background:var(--butter);padding:70px 0;color:#2a220f}
+.contact .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:54px;align-items:start}
+.contact h2{font-family:"Bricolage";font-weight:800;font-size:clamp(36px,3.9vw,54px);line-height:.98;letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance}
+.contact p{font-size:15.5px;color:#51441f;margin:0 0 26px;max-width:40ch}
+.contact .btn-dark{box-shadow:none}
+.contact .btn-dark:hover{background:#fff;color:var(--ink)}
+.contact .btn-line{background:transparent;border:1.5px solid #2a220f;color:#2a220f}
+.contact .btn-line:hover{background:#2a220f;color:var(--butter)}
+.contact dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;border-top:1.5px solid rgba(42,34,15,.3);padding-top:22px}
+.contact dt{font-family:"Fragment",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#5d5127;margin-bottom:4px}
+.contact dd{margin:0;font-size:14.5px;line-height:1.45}
+
+footer.site{background:var(--ink);color:#a9a597;padding:46px 0 26px;font-size:13px}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:34px}
+footer.site h5{font-family:"Fragment",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9b988a;margin:0 0 13px}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer.site a{text-decoration:none;color:#b9b6a8}
+footer.site a:hover{color:var(--butter)}
+footer.site .brand img{width:112px;margin-bottom:14px;opacity:.95}
+footer.site .brand p{max-width:30ch;line-height:1.5;margin:0;color:#96948a}
+footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:11.5px;color:#9b988a}
+
+/* responsive */
+@media (max-width:1160px){
+  .wrap{padding:0 30px}
+  nav.main a{padding:0 12px;font-size:12.5px}
+  .pgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1000px){
+  .chrome .wrap>span:nth-child(3){display:none}
+  .hd .wrap{flex-wrap:wrap;gap:16px}
+  .hd .cta{width:100%;justify-content:space-between}
+  nav.main .wrap{flex-wrap:wrap;height:auto;padding:6px 0}
+  nav.main a{padding:10px 12px}
+  nav.main a:first-child{padding-left:12px}
+  nav.main a.on::after{bottom:3px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .heropix{grid-template-columns:1fr 1fr}
+  .sh{grid-template-columns:1fr;gap:10px}
+  .sh h2,.sh p{grid-column:1/-1}
+  .sh p{max-width:56ch}
+  .beat{grid-template-columns:1fr}
+  .beat .pic{grid-column:1/-1;min-height:220px}
+  .beat .pic img{position:static;height:220px}
+  .qgrid{grid-template-columns:1fr}
+  .stripgal{grid-template-columns:repeat(3,1fr)}
+  .stripgal .w{grid-column:span 3}
+  .doors{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(3,1fr)}
+  .give .wrap{grid-template-columns:1fr;gap:30px}
+  .give .act{max-width:330px}
+  .contact .wrap{grid-template-columns:1fr;gap:32px}
+  footer.site .cols{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media (max-width:660px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .chrome{display:none}
+  .hd .wrap{padding-top:16px;padding-bottom:16px}
+  .hd .brandline{gap:0}
+  .hd .div,.hd .sub,.hd .tag{display:none}
+  .hd img{width:150px}
+  .hd .num{display:none}
+  nav.main a{padding:9px 11px;font-size:13.5px}
+  nav.main a:first-child{padding-left:11px}
+  .hero{padding-top:28px}
+  .hero h1{font-size:44px;line-height:.96}
+  .hero .dek{font-size:17px}
+  .btn{flex:1 1 auto;justify-content:center;padding:14px 18px;font-size:14px}
+  .daycard{padding:20px 18px 18px;border-radius:16px}
+  .daycard .item{grid-template-columns:54px 1fr auto;gap:10px;padding:10px 0}
+  .daycard .item .lab{font-size:13.5px}
+  .heropix{grid-template-columns:1fr;gap:8px}
+  .heropix img:first-child{aspect-ratio:4/3}
+  .heropix img{aspect-ratio:16/10}
+  .band{margin-top:32px}
+  .band .track{font-size:15px;gap:24px}
+  section{padding:50px 0}
+  .sh h2{font-size:29px}
+  .beat{grid-template-columns:1fr;border-radius:14px}
+
+  .beat .body{padding:22px 22px 24px}
+  .beat .body h3{font-size:21px}
+  .beat .pic img{height:180px}
+  .qc{padding:20px 20px}
+  .qc p{font-size:17.5px}
+  .stripgal{grid-template-columns:1fr 1fr;gap:8px}
+  .stripgal .w{grid-column:span 2}
+.stripgal figure:nth-child(5){grid-column:span 2}
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pcard{padding:20px 18px;min-height:180px;border-radius:14px}
+  .pcard .amt{font-size:30px}
+  .door{padding:26px 22px}
+  .people{grid-template-columns:1fr 1fr;gap:13px}
+  .give h2{font-size:26px}
+  .contact h2{font-size:36px}
+  .contact dl{grid-template-columns:1fr;gap:16px}
+  footer.site{padding:34px 0 20px}
+  footer.site .cols{grid-template-columns:1fr;gap:22px}
+  footer.site .base{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div class="wrap">
+    <span class="open"><i></i> Open now · Mon–Fri 8.45–4.30</span>
+    <span class="sp"></span>
+    <span>Rear of Banwell Primary School · BS29 6DB</span>
+    <a href="tel:01934822233" class="tel">01934 822 233</a>
+    <a href="mailto:info@banwellbuddies.com">info@banwellbuddies.com</a>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <div class="brandline">
+      <a href="#"><img src="../assets/logo.png" alt="Banwell Buddies pre-school"></a>
+      <span class="div"></span>
+      <div>
+        <div class="sub">Banwell · Ages 2–4</div>
+        <p class="tag">A community, committee-led pre-school for children aged 2–4, on the grounds of Banwell Primary School.</p>
+      </div>
+    </div>
+    <div class="cta">
+      <a href="tel:01934822233" class="num">01934 822 233</a>
+      <a href="#" class="btn btn-dark" style="padding:13px 20px;font-size:13.5px">Arrange a visit</a>
+    </div>
+  </div>
+</header>
+
+<nav class="main">
+  <div class="wrap">
+    <a href="#" class="on">Home</a>
+    <a href="#">About</a>
+    <a href="#">Why Banwell</a>
+    <a href="#">Our day</a>
+    <a href="#">Sessions &amp; fees</a>
+    <a href="#">The team</a>
+    <a href="#">For parents</a>
+    <a href="#">Committee</a>
+    <a href="#">Support us</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Morning, lunchtime<br><span class="u">and afternoon.</span></h1>
+      <p class="dek">Banwell Buddies is a community, committee-led pre-school in the village of Banwell, North Somerset. We offer <b>morning, lunchtime and afternoon sessions</b> from Monday to Friday, and you can choose how many your child attends each day.</p>
+      <div class="acts">
+        <a href="#" class="btn btn-dark">Arrange a visit
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#day" class="btn btn-soft">See the sessions</a>
+      </div>
+      <p class="smallnote">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        A place cannot be guaranteed more than 3 months before your child's start date.
+      </p>
+    </div>
+
+    <div>
+      <div class="daycard">
+        <div class="top">
+          <span class="t">Sessions, Monday to Friday</span>
+          <span class="s">Our day</span>
+        </div>
+        <div class="item"><span class="hr">8.45</span><span class="lab">Morning session<small>8.45 – 11.45</small></span><span class="dot d1"></span></div>
+        <div class="item"><span class="hr">11.45</span><span class="lab">Lunchtime<small>Optional · 11.45 – 12.30</small></span><span class="dot d2"></span></div>
+        <div class="item"><span class="hr">12.30</span><span class="lab">Afternoon session<small>12.30 – 3.30</small></span><span class="dot d3"></span></div>
+        <div class="item"><span class="hr">3.30</span><span class="lab">Home time<small>Pick-up</small></span><span class="dot d4"></span></div>
+        <div class="foot"><span>Morning, lunch &amp; afternoon slots</span><a href="#fees">Fees →</a></div>
+      </div>
+      <div class="heropix">
+        <img src="../assets/img/garden-collage.jpg" alt="Tissue-paper collage on cardboard in the garden">
+        <img src="../assets/img/woodwork-nails.jpg" alt="Nails hammered into a log">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>2–4 years <i></i> Spaces available <i></i> Committee-run charity <i></i> Outdoor all morning <i></i> 2-yr &amp; 30-hr funding <i></i> Behind the primary school <i></i></span>
+    <span>2–4 years <i></i> Spaces available <i></i> Committee-run charity <i></i> Outdoor all morning <i></i> 2-yr &amp; 30-hr funding <i></i> Behind the primary school <i></i></span>
+  </div>
+</div>
+
+<section id="day">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Our sessions</h2>
+      <p>Morning, lunchtime and afternoon sessions run Monday to Friday.</p>
+    </div>
+    <div class="beats">
+      <div class="beat b1">
+        <div class="body">
+          <p class="at">8.45am</p>
+          <h3>Morning session</h3>
+          <p>Children arrive, hang up their coats and settle into the room. You can choose how many sessions your child attends each day.</p>
+        </div>
+        <div class="pic"><img src="../assets/img/paintings-numbers.jpg" alt="Painted number cards drying"></div>
+      </div>
+      <div class="beat b2">
+        <div class="body">
+          <p class="at">11.45am</p>
+          <h3>Lunchtime</h3>
+          <p>Lunchtime is optional. Children can bring a packed lunch instead.</p>
+        </div>
+        <div class="pic"><img src="../assets/img/garden-collage.jpg" alt="Children's collage outdoors"></div>
+      </div>
+      <div class="beat b3">
+        <div class="body">
+          <p class="at">12.30pm</p>
+          <h3>Afternoon session</h3>
+          <p>The same staff and the same outdoor space, through the afternoon.</p>
+        </div>
+        <div class="pic"><img src="../assets/img/whiteboard-words.jpg" alt="Whiteboard with words and drawings"></div>
+      </div>
+      <div class="beat b4">
+        <div class="body">
+          <p class="at">3.30pm</p>
+          <h3>Home time</h3>
+          <p>Pick-up at 3.30pm. Our daily routine and snack menu are both on the Information page.</p>
+        </div>
+        <div class="pic"><img src="../assets/img/paints-minibeasts.jpg" alt="Painting minibeasts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap">
+    <div class="sh">
+      <h2>From our Ofsted report</h2>
+      <p>Quoted exactly from our inspection report of December 2019.</p>
+    </div>
+    <div class="qgrid">
+      <div class="qc"><span class="mark">“</span><p>Children are happy and confident. They settle quickly into a well-organised environment.</p><span class="src">Ofsted · December 2019</span></div>
+      <div class="qc"><span class="mark">“</span><p>Parents speak highly of the pre-school. They comment on the strong relationships between children and staff.</p><span class="src">Ofsted · December 2019</span></div>
+      <div class="qc"><span class="mark">“</span><p>Partnership working is strong. There is an excellent relationship with the local primary school.</p><span class="src">Ofsted · December 2019</span></div>
+      <div class="qc"><span class="mark">“</span><p>Children access a well-resourced outdoor area which offers opportunities that support them to develop their physical skills.</p><span class="src">Ofsted · December 2019</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <h2>A few things we've been up to recently</h2>
+      <p>Photographs taken during our sessions.</p>
+    </div>
+    <div class="stripgal">
+      <figure class="w"><img src="../assets/img/paints-minibeasts.jpg" alt="Painting minibeasts on newspaper"><figcaption>Painting minibeasts on newspaper</figcaption></figure>
+      <figure><img src="../assets/img/tray-rice-scoops.jpg" alt="Rice tray"><figcaption>A rice tray with scoops and apples</figcaption></figure>
+      <figure><img src="../assets/img/woodwork-nails.jpg" alt="Woodwork"><figcaption>Hammering nails into a log</figcaption></figure>
+      <figure><img src="../assets/img/den-box.jpg" alt="Cardboard den"><figcaption>A den made from a box and a sheet</figcaption></figure>
+      <figure><img src="../assets/img/paintings-numbers.jpg" alt="Painted numbers"><figcaption>Painted numbers drying on the table</figcaption></figure>
+      <figure><img src="../assets/img/whiteboard-words.jpg" alt="Whiteboard words"><figcaption>Words and drawings on the whiteboard</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="fees">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Sessions and prices</h2>
+      <p>You can choose how many of these sessions your child attends per day.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard">
+        <p class="nm">Morning</p><span class="hr">8.45 – 11.45</span>
+        <span class="amt">£15.12<small>Age 3+</small></span>
+      </div>
+      <div class="pcard">
+        <p class="nm">Lunch club</p><span class="hr">11.45 – 12.30</span>
+        <span class="amt">£3.78<small>Optional</small></span>
+      </div>
+      <div class="pcard hi">
+        <p class="nm">Full day</p><span class="hr">8.45 – 3.30</span>
+        <span class="amt">£34.02<small>Including lunch</small></span>
+      </div>
+      <div class="pcard">
+        <p class="nm">Two-year-olds</p><span class="hr">Any session</span>
+        <span class="amt">£16.92<small>Per session</small></span>
+      </div>
+    </div>
+    <p class="pnote">
+      <span>We accept 2 year, 3–4 year old funding, and a limited number of 30 hours funding codes.</span>
+      <a href="#">Get in touch →</a>
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <h2>Thinking about joining, or already with us?</h2>
+      <p>Two starting points, depending on whether your child already attends.</p>
+    </div>
+    <div class="doors">
+      <div class="door a">
+        <h3>Thinking about joining us</h3>
+        <p>What we offer, what it costs, and how to arrange a visit.</p>
+        <ul>
+          <li><a href="#">Why families choose us <span>→</span></a></li>
+          <li><a href="#">A day in the life <span>→</span></a></li>
+          <li><a href="#">Fees, funding &amp; 30 hours <span>→</span></a></li>
+          <li><a href="#">Meet the team <span>→</span></a></li>
+          <li><a href="#">Ofsted &amp; inspection <span>→</span></a></li>
+          <li><a href="#">Registration form <span>→</span></a></li>
+        </ul>
+      </div>
+      <div class="door b">
+        <h3>Already with us</h3>
+        <p>Newsletters, policies, routines and the forms you may need.</p>
+        <ul>
+          <li><a href="#">October newsletter <span>PDF</span></a></li>
+          <li><a href="#">Term dates <span>→</span></a></li>
+          <li><a href="#">Policies &amp; procedures <span>48</span></a></li>
+          <li><a href="#">Snack menu <span>→</span></a></li>
+          <li><a href="#">Extra sessions <span>→</span></a></li>
+          <li><a href="#">Facebook group <span>→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Meet the team</h2>
+      <p>Our staff team is experienced, well established and loyal. Kirsty is currently on maternity leave.</p>
+    </div>
+    <div class="people">
+      <figure class="pl"><div class="im"><img src="../assets/img/portrait-kirsty.jpg" alt="Kirsty Webber"></div><h3 class="who">Kirsty Webber</h3><p>Lead Early Years Educator<br><em>On maternity leave</em></p></figure>
+      <figure class="pl"><div class="im"><img src="../assets/img/portrait-vikki.jpg" alt="Vikki Fitzpatrick"></div><h3 class="who">Vikki Fitzpatrick</h3><p>Business Co-ordinator</p></figure>
+      <figure class="pl"><div class="im"><img src="../assets/img/portrait-charlotte.jpg" alt="Charlotte Wilkinson"></div><h3 class="who">Charlotte Wilkinson</h3><p>Early Years Educator</p></figure>
+      <figure class="pl"><div class="im"><img src="../assets/img/person-shirly-v2.jpg" alt="Shirly Harding"></div><h3 class="who">Shirly Harding</h3><p>Hygiene Operative</p></figure>
+      <figure class="pl"><div class="im"><img src="../assets/img/team-group.jpg" alt="The team in the garden"></div><h3 class="who">Our team</h3><p>Photographed in the garden</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="give">
+  <div class="wrap">
+    <div>
+      <h2>As a registered charity, we rely on fundraising</h2>
+      <p>Every penny raised goes back into the setting. We are always very grateful for donations of unwanted items that can be used for crafts, play or exploration, and we are members of Easyfundraising, which raises money at no cost to you.</p>
+    </div>
+    <div class="act">
+      <a href="#" class="btn btn-w">Shop via Easyfundraising →</a>
+      <a href="#" class="btn btn-g">Donate</a>
+      <a href="#" class="btn btn-g">Volunteer with us</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Please get in touch</h2>
+      <p>If you would like to visit us to have a look around and meet our team, please do get in touch. We currently have spaces available, so please call to discuss.</p>
+      <div class="acts">
+        <a href="tel:01934822233" class="btn btn-dark">Call 01934 822 233</a>
+        <a href="#" class="btn btn-line">Send a message</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Where</dt><dd>Rear of Banwell Primary School<br>West Street, Banwell<br>North Somerset BS29 6DB</dd></div>
+      <div><dt>When</dt><dd>Mon–Fri, 8.45am–4.30pm<br>Term time only</dd></div>
+      <div><dt>Email</dt><dd>info@banwellbuddies.com</dd></div>
+      <div><dt>Facebook</dt><dd>Weekly photos and notices</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <img src="../assets/logo.png" alt="Banwell Buddies">
+        <p>A village community pre-school for children aged 2–4 years.</p>
+      </div>
+      <div><h5>Considering us</h5><ul><li><a href="#">Why choose us</a></li><li><a href="#">Sessions &amp; fees</a></li><li><a href="#">Meet the team</a></li><li><a href="#">Ofsted</a></li><li><a href="#">Registration</a></li></ul></div>
+      <div><h5>For parents</h5><ul><li><a href="#">Newsletters</a></li><li><a href="#">Policies</a></li><li><a href="#">Term dates</a></li><li><a href="#">Snack menu</a></li><li><a href="#">Additional sessions</a></li></ul></div>
+      <div><h5>The setting</h5><ul><li><a href="#">About us</a></li><li><a href="#">Committee</a></li><li><a href="#">Fundraising</a></li><li><a href="#">Staff vacancies</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>© Banwell Buddies Pre-School · Registered charity</span><span>A village community pre-school for children aged 2–4 years</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
