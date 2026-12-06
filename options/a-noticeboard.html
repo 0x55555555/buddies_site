@@ -104,6 +104,9 @@ section{padding:78px 0}
 .quotes .wrap{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start;padding-top:66px;padding-bottom:66px}
 .quotes .side h2{font-size:29px;line-height:1.07;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
 .quotes .side p{font-size:14.5px;color:var(--ink-soft);margin:0 0 22px}
+.grade{margin-bottom:22px}
+.g-mark{display:block;font-size:52px;line-height:.9;letter-spacing:-.04em;font-weight:800;color:var(--green-deep)}
+.g-lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;border-top:1px solid var(--rule);padding-top:8px;max-width:22ch}
 .ofsted{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--ink);padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .ofsted:hover{background:var(--ink);color:var(--paper)}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
@@ -146,7 +149,9 @@ section{padding:78px 0}
 .path li a:hover{color:#a8321c}
 .path li a span{color:var(--ink-soft);font-weight:400;font-size:12px}
 
-.team-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.team-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.team-more{margin:24px 0 0;font-size:14.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:16px;max-width:720px}
+.team-more b{color:var(--ink);font-weight:600}
 .member{margin:0}
 .member img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;object-position:50% 22%}
 .member .who{font-size:15.5px;margin:12px 0 2px;font-weight:700;letter-spacing:0}
@@ -360,9 +365,13 @@ footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top
 <section class="quotes">
   <div class="wrap">
     <div class="side">
+      <div class="grade">
+        <span class="g-mark">Good</span>
+        <span class="g-lab">in all five areas</span>
+      </div>
       <h2>From our Ofsted report</h2>
-      <p>Quoted from our inspection report of December 2019.</p>
-      <a href="#" class="ofsted">
+      <p>Inspected 14 July 2021.</p>
+      <a href="https://files.ofsted.gov.uk/v1/file/50167630" class="ofsted">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg>
         Read the full report
       </a>
@@ -370,19 +379,19 @@ footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top
     <div class="qgrid">
       <blockquote>
         <p>“Children are happy and confident. They settle quickly into a well-organised environment.”</p>
-        <cite>Ofsted, <b>December 2019</b></cite>
+        <cite>Ofsted, <b>July 2021</b></cite>
       </blockquote>
       <blockquote>
-        <p>“Parents speak highly of the pre-school. They comment on the strong relationships between children and staff.”</p>
-        <cite>Ofsted, <b>December 2019</b></cite>
+        <p>“Staff have high expectations for all children, including those with special educational needs and/or disabilities.”</p>
+        <cite>Ofsted, <b>July 2021</b></cite>
       </blockquote>
       <blockquote>
         <p>“Partnership working is strong. There is an excellent relationship with the local primary school.”</p>
-        <cite>Ofsted, <b>December 2019</b></cite>
+        <cite>Ofsted, <b>July 2021</b></cite>
       </blockquote>
       <blockquote>
         <p>“Children access a well-resourced outdoor area which offers opportunities that support them to develop their physical skills.”</p>
-        <cite>Ofsted, <b>December 2019</b></cite>
+        <cite>Ofsted, <b>July 2021</b></cite>
       </blockquote>
     </div>
   </div>
@@ -488,23 +497,18 @@ footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top
   <div class="wrap">
     <div class="sec-head">
       <h2>Meet the team</h2>
-      <p>Our staff team is experienced, well established and loyal. Kirsty Webber is currently on maternity leave.</p>
+      <p>Our staff team is experienced, well established and loyal.</p>
     </div>
     <div class="team-row">
       <figure class="member">
-        <img src="../assets/img/portrait-kirsty.jpg" alt="Kirsty Webber">
-        <h3 class="who">Kirsty Webber</h3>
-        <p>Lead Early Years Educator<br><em>On maternity leave</em></p>
+        <img src="../assets/img/jo-jolly.jpg" alt="Jo Jolly">
+        <h3 class="who">Jo Jolly</h3>
+        <p>Deputy Early Years Educator</p>
       </figure>
       <figure class="member">
-        <img src="../assets/img/portrait-vikki.jpg" alt="Vikki Fitzpatrick">
-        <h3 class="who">Vikki Fitzpatrick</h3>
-        <p>Business Co-ordinator</p>
-      </figure>
-      <figure class="member">
-        <img src="../assets/img/person-shirly-v2.jpg" alt="Shirly Harding">
-        <h3 class="who">Shirly Harding</h3>
-        <p>Hygiene Operative</p>
+        <img src="../assets/img/helen-cummings.jpg" alt="Helen Cummings">
+        <h3 class="who">Helen Cummings</h3>
+        <p>Early Years Educator</p>
       </figure>
       <figure class="member">
         <img src="../assets/img/portrait-charlotte.jpg" alt="Charlotte Wilkinson">
@@ -529,6 +533,7 @@ footer.site .base{display:flex;justify-content:space-between;gap:20px;border-top
     <div class="give-actions">
       <a href="#" class="btn btn-solid">Shop via Easyfundraising →</a>
       <a href="#" class="btn btn-ghost">Donate</a>
+      <a href="https://www.banwellbuddies.com/fundraising" class="btn btn-ghost">Volunteer with us</a>
       <span class="mono">Registered charity · Committee-run</span>
     </div>
   </div>
